@@ -1,12 +1,12 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "ed0ce4fa0af0f591eebdc50103dec176"
-application_url = "https://example.com"
+application_url = "https://shopify-announcement-app-pyfw.onrender.com"
 embedded = true
 name = "shopify-announcement-app"
 
 [access_scopes]
-scopes = "read_metafields,write_metafields"
+scopes = ""
 
 [shop.metafields.my_app.announcement]
 type = "single_line_text_field"
@@ -24,8 +24,10 @@ api_version = "2026-07"
   topics = [ "app/scopes_update" ]
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [
+  "https://shopify-announcement-app-pyfw.onrender.com/auth/callback",
+  "https://shopify-announcement-app-pyfw.onrender.com/auth/shopify/callback"
+]
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
