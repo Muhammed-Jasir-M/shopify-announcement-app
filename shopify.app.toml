@@ -3,7 +3,7 @@
 client_id = "ed0ce4fa0af0f591eebdc50103dec176"
 application_url = "https://shopify-announcement-app-pyfw.onrender.com"
 embedded = true
-name = "shopify-announcement-app"
+name = "announcement-app"
 
 [access_scopes]
 scopes = ""
