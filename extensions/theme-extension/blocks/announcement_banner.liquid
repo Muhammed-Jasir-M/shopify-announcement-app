@@ -1,0 +1,80 @@
+{% assign announcement = shop.metafields.my_app.announcement.value | default: shop.metafields.my_app.announcement %}
+
+{% if announcement != blank %}
+  <div class="app-announcement-banner" id="AppAnnouncementBanner">
+    <div class="app-announcement-banner__content">
+      <span class="app-announcement-banner__icon">📢</span>
+      <span class="app-announcement-banner__text">{{ announcement }}</span>
+    </div>
+  </div>
+
+  <style>
+    .app-announcement-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: {{ block.settings.bg_color | default: '#111111' }};
+      color: {{ block.settings.text_color | default: '#ffffff' }};
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      z-index: 2147483647; /* Ensure it is above everything else */
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    .app-announcement-banner__content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .app-announcement-banner__icon {
+      font-size: 16px;
+      animation: banner-wiggle 2.5s ease infinite;
+    }
+
+    @keyframes banner-wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      10% { transform: rotate(-10deg); }
+      20% { transform: rotate(12deg); }
+      30% { transform: rotate(-10deg); }
+      40% { transform: rotate(9deg); }
+      50% { transform: rotate(0deg); }
+    }
+
+    /* Automatically adjust the body margin to prevent the banner from overlapping layout elements */
+    html {
+      margin-top: 45px !important;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Banner",
+  "target": "body",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
